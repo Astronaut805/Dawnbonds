@@ -14,12 +14,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Find project folder
+      - name: Unzip project
         run: |
-          S=$(find . -name settings.gradle -not -path '*/node_modules/*' | head -n 1)
+          mkdir -p /tmp/src
+          unzip -q DawnBonds_WIP.zip -d /tmp/src
+          S=$(find /tmp/src -name settings.gradle | head -n 1)
           if [ -z "$S" ]; then
-            echo "settings.gradle НЕ НАЙДЕН. Файлы в репозитории:"
-            ls -R | head -50
+            echo "settings.gradle не найден в архиве:"
+            find /tmp/src | head -50
             exit 1
           fi
           D=$(dirname "$S")
