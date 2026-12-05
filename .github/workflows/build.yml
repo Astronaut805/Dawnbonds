@@ -11,6 +11,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: DawnBonds
     steps:
       - uses: actions/checkout@v4
 
@@ -22,6 +25,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
+          build-root-directory: DawnBonds
 
       - name: Accept Android SDK licenses
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
@@ -32,5 +36,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: DawnBonds-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: DawnBonds/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
